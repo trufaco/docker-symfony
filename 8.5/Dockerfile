@@ -43,8 +43,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         libheif-plugin-x265 \
 	&& rm -rf /var/lib/apt/lists/*
 
-# Install nodeJS
-RUN curl -fsSL https://deb.nodesource.com/setup_lts.x | bash - \
+# Install nodeJS. The major is pinned: setup_lts.x would switch majors on any rebuild. The patch floats.
+ARG NODE_MAJOR=26
+RUN curl -fsSL https://deb.nodesource.com/setup_${NODE_MAJOR}.x | bash - \
     && apt-get install -y --no-install-recommends nodejs \
     && rm -rf /var/lib/apt/lists/*
 
